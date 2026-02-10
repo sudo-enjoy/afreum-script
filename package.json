@@ -1,0 +1,15 @@
+{
+  "name": "afreum-oracle-scripts",
+  "version": "1.0.0",
+  "description": "Scripts for Afreum Oracle Contract",
+  "type": "module",
+  "scripts": {
+    "update-prices": "node update-prices.js",
+    "scheduler": "node update-prices-scheduler.js"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^12.0.0",
+    "dotenv": "^16.4.5",
+    "node-fetch": "^3.3.2"
+  }
+}
