@@ -11,13 +11,12 @@ import {
   nativeToScVal
 } from "@stellar/stellar-sdk";
 
-const RPC_URL = "https://soroban-testnet.stellar.org";
-const CONTRACT_ID = "CCZEJPVA7KMOSO7EYFYXG6NBHCSGA2RH4UMA6X5HDLABGI3FNKMEMX75";
-// const PUBLISHER = "GBGFXPIEOXWJWA6BKGDPZVW5WDMM7HQ6ZGITR7E2KM6D7QLSJXJYMUR2";
+const RPC_URL = "https://mainnet.sorobanrpc.com";
+const CONTRACT_ID = "CA7YISOYXPTZFKXRNAZN5WGJKGJGR2BESZ7W2K3LKDPBG3VGHL6TGJ6C";
 
 // Maximum assets per transaction to avoid budget exceeded
 const BATCH_SIZE_SMALL = 5;
-const BATCH_SIZE_LARGE = 50;
+const BATCH_SIZE_LARGE = 10;
 
 // Retry settings for failed transactions
 const MAX_RETRIES = 3;
@@ -83,7 +82,7 @@ async function fetchRegisteredAssets(server, assetType) {
 
   let tx = new TransactionBuilder(account, {
     fee: "100000",
-    networkPassphrase: Networks.TESTNET
+    networkPassphrase: Networks.PUBLIC
   })
     .addOperation(contract.call(methodName))
     .setTimeout(60)
@@ -152,7 +151,7 @@ async function invokeUpdatePrices(server, account, assetType, timestamp, pricesO
 
   let tx = new TransactionBuilder(account, {
     fee: "10000000",
-    networkPassphrase: Networks.TESTNET
+    networkPassphrase: Networks.PUBLIC
   })
     .addOperation(
       contract.call(
